@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woof-Woof Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: #e9d5ff;
+}
+
+/* HEADER WITH DRIP */
+header {
+  background: linear-gradient(#ff9ecb, #ff6fb5);
+  padding: 60px 20px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* DRIP SHAPE */
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: radial-gradient(circle at 10% 20%, #ff6fb5 40px, transparent 41px),
+              radial-gradient(circle at 30% 30%, #ff6fb5 50px, transparent 51px),
+              radial-gradient(circle at 55% 25%, #ff6fb5 45px, transparent 46px),
+              radial-gradient(circle at 80% 30%, #ff6fb5 55px, transparent 56px),
+              linear-gradient(#ff6fb5, #ff6fb5);
+}
+
+/* SPRINKLES */
+.sprinkle {
+  position: absolute;
+  width: 8px;
+  height: 16px;
+  border-radius: 5px;
+  transform: rotate(20deg);
+}
+
+.s1 { background: yellow; top: 20px; left: 10%; }
+.s2 { background: cyan; top: 50px; left: 30%; }
+.s3 { background: lime; top: 30px; left: 60%; }
+.s4 { background: orange; top: 70px; left: 80%; }
+.s5 { background: white; top: 40px; left: 50%; }
+
+h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 60px;
+  color: white;
+  text-shadow: 3px 3px #ff4fa3;
+}
+
+.container {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* SPRINKLE BUTTONS */
+.dropbtn {
+  background: #ffb3d9;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px #d94f9d;
+  transition: transform 0.2s;
+}
+
+.dropbtn:hover {
+  transform: scale(1.05);
+}
+
+.dropdown {
+  margin: 30px auto;
+}
+
+.content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.content.open {
+  max-height: 500px;
+}
+
+/* POLAROID */
+.polaroid {
+  background: white;
+  padding: 12px;
+  width: 220px;
+  margin: 20px auto;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  transform: rotate(-2deg);
+  border-radius: 10px;
+}
+
+.polaroid img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.polaroid button {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 20px;
+  border: none;
+  background: #ffd1e8;
+  cursor: pointer;
+}
+
+/* WAFFLE FOOTER */
+footer {
+  background: #d8a86e;
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  background-image: linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                    linear-gradient(-45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+                    linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.1) 75%),
+                    linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.1) 75%);
+  background-size: 30px 30px;
+}
+
+footer::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: 0;
+  width: 150px;
+  height: 60px;
+  background: #ff6fb5;
+  border-bottom-left-radius: 50px;
+}
+
+footer p {
+  margin: 8px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sprinkle s1"></div>
+  <div class="sprinkle s2"></div>
+  <div class="sprinkle s3"></div>
+  <div class="sprinkle s4"></div>
+  <div class="sprinkle s5"></div>
+  <h1>Woof-Woof Bakery</h1>
+</header>
+
+<div class="container">
+
+  <div class="dropdown">
+    <button class="dropbtn" onclick="toggle('treats')">Treats ⌄</button>
+    <div id="treats" class="content">
+      <div class="polaroid">
+        <img src="https://via.placeholder.com/200">
+        <button>Contact Info</button>
+        <button>About Product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn" onclick="toggle('toys')">Pet Toys ⌄</button>
+    <div id="toys" class="content">
+      <div class="polaroid">
+        <img src="https://via.placeholder.com/200">
+        <button>Contact Info</button>
+        <button>About Product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn" onclick="toggle('merch')">Merch ⌄</button>
+    <div id="merch" class="content">
+      <div class="polaroid">
+        <img src="https://via.placeholder.com/200">
+        <button>Contact Info</button>
+        <button>About Product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn" onclick="toggle('pets')">Pets ⌄</button>
+    <div id="pets" class="content">
+      <div class="polaroid">
+        <img src="https://via.placeholder.com/200">
+        <button>Contact Info</button>
+        <button>About Product</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Contact: your@email.com</p>
+  <p>Phone: 123-456-7890</p>
+  <p>Social: @woofwoofbakery</p>
+</footer>
+
+<script>
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
